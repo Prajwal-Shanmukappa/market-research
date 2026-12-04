@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Intelligent Market Research Assistant — IBM</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="s-logo">
+      <div class="lmark">MR</div>
+      <div><div class="ltxt">Market Research</div><div class="lsub">Intelligent Assistant</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nsec">Workspace</div>
+      <div class="ni active" onclick="switchTab('dashboard')"><span class="ni-icon">📊</span>Dashboard</div>
+      <div class="ni" onclick="switchTab('assistant')"><span class="ni-icon">🤖</span>AI Assistant</div>
+      <div class="ni" onclick="switchTab('multimodal')"><span class="ni-icon">🎙️</span>Multimodal Input</div>
+      <div class="ni" onclick="switchTab('alerts')"><span class="ni-icon">🔔</span>Alerts<span class="cbdg bw" style="margin-left:auto;">5</span></div>
+      <div class="nsec">Data</div>
+      <div class="ni" onclick="switchTab('sources')"><span class="ni-icon">🌐</span>Source Fusion</div>
+      <div class="ni" onclick="switchTab('competitors')"><span class="ni-icon">🏢</span>Competitors</div>
+      <div class="nsec">Reports</div>
+      <div class="ni" onclick="switchTab('snapshots')"><span class="ni-icon">📸</span>Snapshots</div>
+      <div class="ni" onclick="switchTab('forecasts')"><span class="ni-icon">📈</span>Forecasts</div>
+      <div class="ni" onclick="switchTab('settings')"><span class="ni-icon">⚙️</span>Settings</div>
+    </nav>
+    <div class="s-foot">
+      <div class="ibm-badge">⚡ IBM watsonx.ai · Granite 3.3</div>
+      <div style="margin-top:7px;font-size:10px;">IBM Granite Models</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <span class="tt" id="topbar-title">Market Pulse Dashboard</span>
+      <div class="sdot"></div><span class="slbl">Live Feed Active</span>
+      <div style="flex:1"></div>
+      <div class="tabs">
+        <button class="tbtn active" onclick="switchTab('dashboard')">Dashboard</button>
+        <button class="tbtn" onclick="switchTab('assistant')">AI Chat</button>
+        <button class="tbtn" onclick="switchTab('multimodal')">Inputs</button>
+        <button class="tbtn" onclick="switchTab('alerts')">Alerts</button>
+        <button class="tbtn" onclick="switchTab('sources')">Sources</button>
+        <button class="tbtn" onclick="switchTab('competitors')">Competitors</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ═══════════════════════════════════════════
+           TAB 1 — DASHBOARD
+      ═══════════════════════════════════════════ -->
+      <div id="tab-dashboard" class="tc active">
+        <!-- KPIs -->
+        <div class="g4" style="margin-bottom:15px;">
+          <div class="kpi"><div class="kl">Market Sentiment Score</div><div class="kv">78<span style="font-size:13px;color:var(--muted);">/100</span></div><div class="kc up">▲ 4.2 pts this week</div></div>
+          <div class="kpi"><div class="kl">Sources Monitored</div><div class="kv">342</div><div class="kc up">▲ 18 added today</div></div>
+          <div class="kpi"><div class="kl">Competitor Signals</div><div class="kv">27</div><div class="kc dn">▼ 3 high-priority</div></div>
+          <div class="kpi"><div class="kl">Demand Forecast</div><div class="kv">+14<span style="font-size:13px;color:var(--muted);">%</span></div><div class="kc up">▲ Q1 2027 projection</div></div>
+        </div>
+
+        <!-- Row 1: Trend chart + Sentiment -->
+        <div class="g2" style="margin-bottom:15px;">
+          <div class="card">
+            <div class="ch"><span class="ct">📈 Market Demand Trends</span><span class="cbdg bg">Live</span></div>
+            <svg viewBox="0 0 460 155" width="100%">
+              <defs>
+                <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f62fe" stop-opacity=".35"/><stop offset="100%" stop-color="#0f62fe" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#42be65" stop-opacity=".28"/><stop offset="100%" stop-color="#42be65" stop-opacity="0"/></linearGradient>
+              </defs>
+              <line x1="38" y1="18" x2="448" y2="18" stroke="#1f2d45" stroke-width="1"/>
+              <line x1="38" y1="45" x2="448" y2="45" stroke="#1f2d45" stroke-width="1"/>
+              <line x1="38" y1="72" x2="448" y2="72" stroke="#1f2d45" stroke-width="1"/>
+              <line x1="38" y1="99" x2="448" y2="99" stroke="#1f2d45" stroke-width="1"/>
+              <line x1="38" y1="126" x2="448" y2="126" stroke="#1f2d45" stroke-width="1"/>
+              <text x="33" y="21" fill="#8b9bb4" font-size="8" text-anchor="end">100</text>
+              <text x="33" y="48" fill="#8b9bb4" font-size="8" text-anchor="end">75</text>
+              <text x="33" y="75" fill="#8b9bb4" font-size="8" text-anchor="end">50</text>
+              <text x="33" y="102" fill="#8b9bb4" font-size="8" text-anchor="end">25</text>
+              <text x="33" y="129" fill="#8b9bb4" font-size="8" text-anchor="end">0</text>
+              <text x="65"  y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Jul</text>
+              <text x="131" y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Aug</text>
+              <text x="197" y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Sep</text>
+              <text x="263" y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Oct</text>
+              <text x="329" y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Nov</text>
+              <text x="395" y="142" fill="#8b9bb4" font-size="8" text-anchor="middle">Dec</text>
+              <path d="M65,100 L131,82 L197,65 L263,48 L329,32 L395,18 L395,126 L65,126 Z" fill="url(#gA)"/>
+              <path d="M65,112 L131,100 L197,91 L263,74 L329,60 L395,46 L395,126 L65,126 Z" fill="url(#gB)"/>
+              <polyline points="65,100 131,82 197,65 263,48 329,32 395,18" fill="none" stroke="#0f62fe" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <polyline points="65,112 131,100 197,91 263,74 329,60 395,46" fill="none" stroke="#42be65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+              <circle cx="395" cy="18" r="4" fill="#0f62fe"/>
+              <rect x="240" y="4" width="9" height="4" rx="2" fill="#0f62fe"/><text x="253" y="9" fill="#8b9bb4" font-size="8">Your Segment</text>
+              <rect x="330" y="4" width="9" height="4" rx="2" fill="#42be65"/><text x="343" y="9" fill="#8b9bb4" font-size="8">Industry Avg</text>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="ch"><span class="ct">💬 Sentiment Tracker</span><span class="cbdg bb">NLP Analyzed</span></div>
+            <div style="margin-bottom:13px;">
+              <div class="sr"><span class="sl">Positive</span><div class="sbw"><div class="sb" style="width:63%;background:var(--g);"></div></div><span class="sp">63%</span></div>
+              <div class="sr"><span class="sl">Neutral</span><div class="sbw"><div class="sb" style="width:22%;background:var(--w);"></div></div><span class="sp">22%</span></div>
+              <div class="sr"><span class="sl">Negative</span><div class="sbw"><div class="sb" style="width:15%;background:var(--r);"></div></div><span class="sp">15%</span></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:11px;">
+              <div style="font-size:11.5px;font-weight:600;margin-bottom:7px;">Top Keywords</div>
+              <div class="ttgs">
+                <span class="ttg" style="border-color:rgba(66,190,101,.4);color:var(--g);background:rgba(66,190,101,.07);">🔥 AI adoption</span>
+                <span class="ttg" style="border-color:rgba(15,98,254,.4);color:var(--accent);background:rgba(15,98,254,.07);">📱 Mobile-first</span>
+                <span class="ttg" style="border-color:rgba(190,149,255,.4);color:var(--p);background:rgba(190,149,255,.07);">☁️ Cloud shift</span>
+                <span class="ttg" style="border-color:rgba(241,194,27,.4);color:var(--w);background:rgba(241,194,27,.07);">⚡ Automation</span>
+                <span class="ttg" style="border-color:rgba(250,77,86,.4);color:var(--r);background:rgba(250,77,86,.07);">📉 Cost pressure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Competitor Radar + Forecast -->
+        <div class="g2" style="margin-bottom:15px;">
+          <div class="card">
+            <div class="ch"><span class="ct">🏢 Competitor Positioning</span><span class="cbdg bp">AI Mapped</span></div>
+            <svg viewBox="0 0 320 215" width="100%">
+              <g transform="translate(160,108)">
+                <polygon points="0,-78 68,-39 68,39 0,78 -68,39 -68,-39" fill="none" stroke="#1f2d45" stroke-width="1"/>
+                <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="none" stroke="#1f2d45" stroke-width="1"/>
+                <polygon points="0,-26 23,-13 23,13 0,26 -23,13 -23,-13" fill="none" stroke="#1f2d45" stroke-width="1"/>
+                <line x1="0" y1="-78" x2="0" y2="78" stroke="#1f2d45" stroke-width="1"/>
+                <line x1="-68" y1="-39" x2="68" y2="39" stroke="#1f2d45" stroke-width="1"/>
+                <line x1="-68" y1="39" x2="68" y2="-39" stroke="#1f2d45" stroke-width="1"/>
+                <text x="0" y="-83" fill="#8b9bb4" font-size="8" text-anchor="middle">Innovation</text>
+                <text x="76" y="-43" fill="#8b9bb4" font-size="8" text-anchor="start">Pricing</text>
+                <text x="76" y="47" fill="#8b9bb4" font-size="8" text-anchor="start">Support</text>
+                <text x="0" y="92" fill="#8b9bb4" font-size="8" text-anchor="middle">Reach</text>
+                <text x="-76" y="47" fill="#8b9bb4" font-size="8" text-anchor="end">Brand</text>
+                <text x="-76" y="-43" fill="#8b9bb4" font-size="8" text-anchor="end">Features</text>
+                <polygon points="0,-70 50,-27 41,33 0,58 -56,29 -58,-35" fill="rgba(15,98,254,.18)" stroke="#0f62fe" stroke-width="2"/>
+                <polygon points="0,-48 63,-37 53,39 0,44 -39,19 -46,-29" fill="rgba(190,149,255,.12)" stroke="#be95ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+                <polygon points="0,-37 39,-24 37,37 0,68 -48,31 -37,-19" fill="rgba(255,126,182,.1)" stroke="#ff7eb6" stroke-width="1.5" stroke-dasharray="4,2"/>
+              </g>
+              <rect x="10" y="8" width="9" height="4" rx="2" fill="#0f62fe"/><text x="22" y="13" fill="#8b9bb4" font-size="8">You</text>
+              <rect x="50" y="8" width="9" height="4" rx="2" fill="#be95ff"/><text x="62" y="13" fill="#8b9bb4" font-size="8">Comp A</text>
+              <rect x="106" y="8" width="9" height="4" rx="2" fill="#ff7eb6"/><text x="118" y="13" fill="#8b9bb4" font-size="8">Comp B</text>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="ch"><span class="ct">🔮 Demand Forecast — Q1 2027</span><span class="cbdg bw">Predictive</span></div>
+            <div class="fbr" id="fbar"></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:11px;" id="flbl"></div>
+            <div style="border-top:1px solid var(--border);padding-top:11px;font-size:11px;color:var(--muted);">
+              <span style="color:var(--g);font-weight:600;">▲ AI/ML Tools</span> projected highest growth at <span style="color:var(--text);font-weight:600;">+28%</span> — enterprise automation demand.
+              <span style="color:var(--w);font-weight:600;margin-left:7px;">⚠ Cloud Infra</span> may face saturation.
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: AI Snapshot -->
+        <div class="card">
+          <div class="ch"><span class="ct">🧠 AI-Generated Market Snapshot</span><span class="cbdg bb">IBM Granite 3.3</span></div>
+          <div class="g3">
+            <div style="background:var(--surface2);border-radius:8px;padding:13px;">
+              <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:5px;">📌 Key Opportunity</div>
+              <div style="font-size:11.5px;line-height:1.6;">Enterprise demand for AI-powered automation tools growing at 28% YoY. SMBs remain underserved — white-space worth ~$4.2B in mid-market.</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:13px;">
+              <div style="font-size:11px;color:var(--w);font-weight:600;margin-bottom:5px;">⚠️ Emerging Risk</div>
+              <div style="font-size:11.5px;line-height:1.6;">Competitor A launched new pricing tier cutting costs 23%. Social buzz spiked 310% in 48 hrs. Churn risk elevated for price-sensitive segments.</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:13px;">
+              <div style="font-size:11px;color:var(--g);font-weight:600;margin-bottom:5px;">🎯 Recommended Action</div>
+              <div style="font-size:11.5px;line-height:1.6;">Accelerate Q1 SMB automation features. Offer 15% loyalty discount for at-risk accounts. Increase ROI-focused content marketing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TAB 2 — AI ASSISTANT
+      ═══════════════════════════════════════════ -->
+      <div id="tab-assistant" class="tc">
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><span class="ct">🤖 AI Research Assistant</span><span class="cbdg bb">IBM watsonx.ai</span></div>
+            <div class="cw">
+              <div class="cm" id="chat-messages">
+                <div class="msg ai">
+                  <div class="mav ai">AI</div>
+                  <div><div class="mb">Hello! I'm your Intelligent Market Research Assistant powered by IBM Granite via watsonx.ai. I can analyze market trends, competitor activity, customer sentiment, and generate demand forecasts. What would you like to explore?</div><div class="mt">08:00 AM</div></div>
+                </div>
+              </div>
+              <div class="cir">
+                <textarea class="cinp" id="chat-input" placeholder="Ask about trends, competitors, sentiment, forecasts…" rows="1" onkeydown="handleKey(event)"></textarea>
+                <button class="csend" onclick="sendMsg()">➤</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px;">
+              <div class="ch"><span class="ct">⚡ Quick Queries</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button class="abtn s" style="justify-content:flex-start;" onclick="quick('What are the top 3 market trends this week?')">📈 Top 3 market trends this week</button>
+                <button class="abtn s" style="justify-content:flex-start;" onclick="quick('Summarize competitor activity in the last 7 days')">🏢 Competitor activity summary</button>
+                <button class="abtn s" style="justify-content:flex-start;" onclick="quick('What is the customer sentiment for our product segment?')">💬 Customer sentiment analysis</button>
+                <button class="abtn s" style="justify-content:flex-start;" onclick="quick('Generate a demand forecast for Q1 2027')">🔮 Demand forecast Q1 2027</button>
+                <button class="abtn s" style="justify-content:flex-start;" onclick="quick('Identify white-space opportunities in the mid-market')">🎯 White-space opportunities</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">🔗 IBM Orchestrate Agents</span></div>
+              <div style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;"></span><span style="color:var(--text);">Data Ingestion Agent</span> — 342 sources</div>
+                <div style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;"></span><span style="color:var(--text);">NLP Sentiment Agent</span> — IBM Granite 3.3</div>
+                <div style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;"></span><span style="color:var(--text);">Competitor Tracking Agent</span> — real-time</div>
+                <div style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--w);display:inline-block;"></span><span style="color:var(--text);">Forecast Model Agent</span> — updating</div>
+                <div style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;"></span><span style="color:var(--text);">Report Generator Agent</span> — ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TAB 3 — MULTIMODAL INPUT
+      ═══════════════════════════════════════════ -->
+      <div id="tab-multimodal" class="tc">
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><span class="ct">🎙️ Multimodal Analysis Input</span><span class="cbdg bp">IBM Granite Vision</span></div>
+            <div class="im">
+              <button class="mdb active" id="md-text" onclick="setMode('text')"><span>📝</span><span>Text</span></button>
+              <button class="mdb" id="md-chart" onclick="setMode('chart')"><span>📊</span><span>Chart</span></button>
+              <button class="mdb" id="md-voice" onclick="setMode('voice')"><span>🎙️</span><span>Voice</span></button>
+              <button class="mdb" id="md-doc" onclick="setMode('doc')"><span>📄</span><span>Document</span></button>
+            </div>
+            <div id="p-text">
+              <textarea class="cinp" style="width:100%;min-height:110px;resize:vertical;" placeholder="Paste market data, analyst notes, customer feedback, or any research text here…"></textarea>
+              <div style="display:flex;gap:8px;margin-top:9px;"><button class="abtn p">🔍 Analyze</button><button class="abtn s">📋 Paste Clipboard</button></div>
+            </div>
+            <div id="p-chart" style="display:none;">
+              <div class="uz"><div class="ui">📊</div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">Drop a chart or image</div>PNG, JPG, SVG — IBM Granite Vision extracts data</div>
+              <div style="margin-top:9px;"><button class="abtn p">🔍 Extract &amp; Analyze</button></div>
+            </div>
+            <div id="p-voice" style="display:none;">
+              <div style="text-align:center;padding:28px;background:var(--surface2);border-radius:8px;">
+                <div style="font-size:44px;margin-bottom:9px;" id="mic-ic">🎙️</div>
+                <div style="font-size:12.5px;font-weight:600;margin-bottom:3px;" id="mic-st">Click to record voice note</div>
+                <div style="font-size:11px;color:var(--muted);">Speech-to-text via IBM Watson STT</div>
+                <button class="abtn p" style="margin-top:12px;" onclick="toggleRec()">⏺ Start Recording</button>
+              </div>
+            </div>
+            <div id="p-doc" style="display:none;">
+              <div class="uz"><div class="ui">📄</div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">Upload Research Document</div>PDF, DOCX, XLSX — AI extracts key insights</div>
+              <div style="margin-top:9px;"><button class="abtn p">📑 Extract Insights</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="ct">✨ Structured Output</span><span class="cbdg bg">Auto-Generated</span></div>
+            <div style="background:var(--surface2);border-radius:8px;padding:13px;font-size:11.5px;line-height:1.8;color:var(--muted);">
+              <div style="color:var(--accent);font-weight:600;margin-bottom:5px;">🧠 Analysis Result</div>
+              Submit an input to generate structured insights. The AI will identify:<br/><br/>
+              • <span style="color:var(--text);">Key market trends</span> and momentum signals<br/>
+              • <span style="color:var(--text);">Competitor mentions</span> and strategic moves<br/>
+              • <span style="color:var(--text);">Sentiment polarities</span> per topic<br/>
+              • <span style="color:var(--text);">Demand indicators</span> and growth vectors<br/>
+              • <span style="color:var(--text);">Actionable recommendations</span> ranked by impact
+            </div>
+            <div style="margin-top:11px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:7px;">Export As</div>
+              <div style="display:flex;gap:7px;"><button class="abtn s">📊 Dashboard Widget</button><button class="abtn s">📄 PDF Report</button><button class="abtn s">📋 JSON</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TAB 4 — ALERTS
+      ═══════════════════════════════════════════ -->
+      <div id="tab-alerts" class="tc">
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><span class="ct">🔔 Predictive Alerts</span><span class="cbdg bw">5 Active</span></div>
+            <div class="ai"><div class="aic ad">🚨</div><div><div class="at">Competitor A — Aggressive Pricing Move</div><div class="ad2">Slashed enterprise tier by 23%. Social buzz +310% in 48h. Estimated churn risk: 8–12% of price-sensitive accounts.</div><div class="atm">⏰ 2 hours ago · TechCrunch, Twitter, G2 Reviews</div></div></div>
+            <div class="ai"><div class="aic aw">⚠️</div><div><div class="at">Rising Demand — AI Automation Segment</div><div class="ad2">Search volume for "AI workflow automation" up 44% week-over-week. 3 major analyst reports flagged as top 2027 growth area.</div><div class="atm">⏰ 5 hours ago · Google Trends, Gartner, Forrester</div></div></div>
+            <div class="ai"><div class="aic ai2">📢</div><div><div class="at">New Industry Report — McKinsey Q4 2026</div><div class="ad2">94-page market report on enterprise SaaS. Key finding: mid-market grows 2.3× faster than enterprise. AI summary available.</div><div class="atm">⏰ 1 day ago · McKinsey.com</div></div></div>
+            <div class="ai"><div class="aic as">✅</div><div><div class="at">Positive Sentiment Spike — Your Brand</div><div class="ad2">Brand sentiment jumped to 78/100 (+4.2 pts). Drivers: improved support response time and new integration features.</div><div class="atm">⏰ 2 days ago · Reddit, Trustpilot, LinkedIn</div></div></div>
+            <div class="ai"><div class="aic aw">📉</div><div><div class="at">Market Saturation Signal — Cloud Storage</div><div class="ad2">Cloud storage showing saturation patterns. Forecast model predicts margin compression 6–9% by Q2 2027.</div><div class="atm">⏰ 3 days ago · IDC, AWS pricing data</div></div></div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="ct">⚙️ Alert Configuration</span><span class="cbdg bb">Agentic</span></div>
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <div style="background:var(--surface2);border-radius:8px;padding:11px;">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:7px;">🏢 Competitor Tracking</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                  <span class="cbdg bb" style="padding:4px 10px;font-size:11px;">Competitor A</span>
+                  <span class="cbdg bp" style="padding:4px 10px;font-size:11px;">Competitor B</span>
+                  <span class="cbdg bg" style="padding:4px 10px;font-size:11px;">+ 4 more</span>
+                </div>
+              </div>
+              <div style="background:var(--surface2);border-radius:8px;padding:11px;">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:7px;">📊 Monitored Segments</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                  <span class="cbdg bw" style="padding:4px 10px;font-size:11px;">AI/ML Tools</span>
+                  <span class="cbdg bb" style="padding:4px 10px;font-size:11px;">Cloud Infra</span>
+                  <span class="cbdg bp" style="padding:4px 10px;font-size:11px;">SaaS Platforms</span>
+                  <span class="cbdg bg" style="padding:4px 10px;font-size:11px;">Data Analytics</span>
+                </div>
+              </div>
+              <div style="background:var(--surface2);border-radius:8px;padding:11px;">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:7px;">🔔 Triggers</div>
+                <div style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:6px;">
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--accent);"/> Competitor pricing changes (&gt;10%)</label>
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--accent);"/> Sentiment drops below 60/100</label>
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--accent);"/> New industry analyst reports</label>
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--accent);"/> Demand spike &gt;25% week-over-week</label>
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--accent);"/> Social media viral mentions</label>
+                </div>
+              </div>
+              <button class="abtn p" style="align-self:flex-start;">💾 Save Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TAB 5 — SOURCE FUSION
+      ═══════════════════════════════════════════ -->
+      <div id="tab-sources" class="tc">
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><span class="ct">🌐 Data Source Fusion</span><span class="cbdg bg">342 Active</span></div>
+            <div style="margin-bottom:13px;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;">📰 News &amp; Analyst Reports</div>
+              <div class="sg">
+                <span class="spl"><span class="sdtc" style="background:#0f62fe;"></span>TechCrunch</span>
+                <span class="spl"><span class="sdtc" style="background:#42be65;"></span>Gartner</span>
+                <span class="spl"><span class="sdtc" style="background:#be95ff;"></span>Forrester</span>
+                <span class="spl"><span class="sdtc" style="background:#ff7eb6;"></span>McKinsey</span>
+                <span class="spl"><span class="sdtc" style="background:#f1c21b;"></span>Bloomberg</span>
+                <span class="spl"><span class="sdtc" style="background:#42be65;"></span>Reuters</span>
+                <span class="spl"><span class="sdtc" style="background:#0f62fe;"></span>IDC</span>
+                <span class="spl"><span class="sdtc" style="background:#be95ff;"></span>Statista</span>
+              </div>
+            </div>
+            <div style="margin-bottom:13px;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;">📱 Social Media</div>
+              <div class="sg">
+                <span class="spl"><span class="sdtc" style="background:#1d9bf0;"></span>Twitter / X</span>
+                <span class="spl"><span class="sdtc" style="background:#0a66c2;"></span>LinkedIn</span>
+                <span class="spl"><span class="sdtc" style="background:#ff4500;"></span>Reddit</span>
+                <span class="spl"><span class="sdtc" style="background:#1877f2;"></span>Facebook</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;">⭐ Customer Reviews</div>
+              <div class="sg">
+                <span class="spl"><span class="sdtc" style="background:#f1c21b;"></span>G2</span>
+                <span class="spl"><span class="sdtc" style="background:#42be65;"></span>Trustpilot</span>
+                <span class="spl"><span class="sdtc" style="background:#0f62fe;"></span>Capterra</span>
+                <span class="spl"><span class="sdtc" style="background:#ff7eb6;"></span>App Store</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="ct">📡 Ingestion Pipeline</span><span class="cbdg bb">IBM watsonx.ai</span></div>
+            <svg viewBox="0 0 320 200" width="100%">
+              <defs>
+                <marker id="ar1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 Z" fill="#0f62fe"/></marker>
+                <marker id="ar2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 Z" fill="#42be65"/></marker>
+              </defs>
+              <rect x="10" y="20" width="78" height="28" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="49" y="38" fill="#8b9bb4" font-size="8.5" text-anchor="middle">Data Sources</text>
+              <rect x="10" y="66" width="78" height="28" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="49" y="84" fill="#8b9bb4" font-size="8.5" text-anchor="middle">Crawlers / APIs</text>
+              <rect x="10" y="112" width="78" height="28" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="49" y="130" fill="#8b9bb4" font-size="8.5" text-anchor="middle">STT / OCR</text>
+              <line x1="88" y1="34" x2="126" y2="78" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#ar1)"/>
+              <line x1="88" y1="80" x2="126" y2="88" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#ar1)"/>
+              <line x1="88" y1="126" x2="126" y2="98" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#ar1)"/>
+              <rect x="126" y="66" width="78" height="38" rx="7" fill="rgba(15,98,254,.18)" stroke="#0f62fe" stroke-width="1.5"/>
+              <text x="165" y="81" fill="#0f62fe" font-size="8.5" text-anchor="middle" font-weight="600">IBM</text>
+              <text x="165" y="94" fill="#0f62fe" font-size="8.5" text-anchor="middle" font-weight="600">watsonx.ai</text>
+              <line x1="204" y1="78" x2="232" y2="48" stroke="#42be65" stroke-width="1.5" marker-end="url(#ar2)"/>
+              <line x1="204" y1="85" x2="232" y2="85" stroke="#42be65" stroke-width="1.5" marker-end="url(#ar2)"/>
+              <line x1="204" y1="92" x2="232" y2="122" stroke="#42be65" stroke-width="1.5" marker-end="url(#ar2)"/>
+              <rect x="234" y="22" width="72" height="24" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="270" y="37" fill="#42be65" font-size="8" text-anchor="middle">Sentiment NLP</text>
+              <rect x="234" y="70" width="72" height="24" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="270" y="85" fill="#42be65" font-size="8" text-anchor="middle">Trend Analysis</text>
+              <rect x="234" y="110" width="72" height="24" rx="5" fill="#1a2235" stroke="#1f2d45"/>
+              <text x="270" y="125" fill="#42be65" font-size="8" text-anchor="middle">Forecasting</text>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);margin-top:9px;">
+              Last ingestion: <span style="color:var(--text);">30s ago</span> ·
+              Records today: <span style="color:var(--g);">14,382</span> ·
+              Avg latency: <span style="color:var(--text);">1.2s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TAB 6 — COMPETITORS
+      ═══════════════════════════════════════════ -->
+      <div id="tab-competitors" class="tc">
+        <div class="card" style="margin-bottom:15px;">
+          <div class="ch"><span class="ct">🏢 Competitor Intelligence Map</span><span class="cbdg bp">AI Monitored</span></div>
+          <table class="ctbl">
+            <thead>
+              <tr>
+                <th>Company</th><th>Segment</th><th>Innovation</th><th>Pricing</th><th>Sentiment</th><th>Threat</th><th>Last Signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cnm">Competitor A</span><br/><span style="font-size:10px;color:var(--muted);">Enterprise SaaS</span></td>
+                <td><span class="cbdg bb">AI/ML</span></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:85%;background:#0f62fe;"></div></div><span>85</span></div></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:70%;background:#42be65;"></div></div><span>70</span></div></td>
+                <td><span style="color:var(--g);">72/100</span></td>
+                <td><span class="cbdg br">High</span></td>
+                <td style="font-size:10px;color:var(--muted);">2h ago</td>
+              </tr>
+              <tr>
+                <td><span class="cnm">Competitor B</span><br/><span style="font-size:10px;color:var(--muted);">Mid-Market</span></td>
+                <td><span class="cbdg bp">Cloud</span></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:62%;background:#be95ff;"></div></div><span>62</span></div></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:88%;background:#42be65;"></div></div><span>88</span></div></td>
+                <td><span style="color:var(--w);">58/100</span></td>
+                <td><span class="cbdg bw">Medium</span></td>
+                <td style="font-size:10px;color:var(--muted);">1d ago</td>
+              </tr>
+              <tr>
+                <td><span class="cnm">Competitor C</span><br/><span style="font-size:10px;color:var(--muted);">SMB Focus</span></td>
+                <td><span class="cbdg bg">Analytics</span></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:55%;background:#42be65;"></div></div><span>55</span></div></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:92%;background:#42be65;"></div></div><span>92</span></div></td>
+                <td><span style="color:var(--g);">81/100</span></td>
+                <td><span class="cbdg bw">Medium</span></td>
+                <td style="font-size:10px;color:var(--muted);">3d ago</td>
+              </tr>
+              <tr>
+                <td><span class="cnm">Competitor D</span><br/><span style="font-size:10px;color:var(--muted);">Enterprise</span></td>
+                <td><span class="cbdg bb">Platform</span></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:78%;background:#0f62fe;"></div></div><span>78</span></div></td>
+                <td><div class="sbar"><div class="str"><div class="sfl" style="width:45%;background:#fa4d56;"></div></div><span>45</span></div></td>
+                <td><span style="color:var(--muted);">64/100</span></td>
+                <td><span class="cbdg bg">Low</span></td>
+                <td style="font-size:10px;color:var(--muted);">1w ago</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><span class="ct">📢 Recent Competitor Moves</span></div>
+            <div class="ai"><div class="aic ad">🚨</div><div><div class="at">Competitor A — Pricing Cut (−23%)</div><div class="ad2">Aggressive new enterprise tier. Likely targeting your top-10 accounts.</div><div class="atm">2 hours ago</div></div></div>
+            <div class="ai"><div class="aic ai2">📢</div><div><div class="at">Competitor B — New AWS Partnership</div><div class="ad2">Announced strategic partnership with AWS. Expands cloud marketplace presence.</div><div class="atm">1 day ago</div></div></div>
+            <div class="ai"><div class="aic as">✅</div><div><div class="at">Competitor C — Analytics v3.0 Launch</div><div class="ad2">Launched AI-powered analytics. Early reviews positive (4.6/5 on G2).</div><div class="atm">3 days ago</div></div></div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="ct">🎯 Strategic Recommendations</span><span class="cbdg bb">AI Generated</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:11.5px;">
+              <div style="background:var(--surface2);border-radius:7px;padding:11px;border-left:3px solid var(--r);">
+                <span style="color:var(--r);font-weight:600;">🔴 Urgent:</span> Counter Competitor A pricing with loyalty offer for at-risk accounts within 72h.
+              </div>
+              <div style="background:var(--surface2);border-radius:7px;padding:11px;border-left:3px solid var(--w);">
+                <span style="color:var(--w);font-weight:600;">🟡 This Week:</span> Accelerate AI automation feature roadmap — your strongest differentiator vs Comp B.
+              </div>
+              <div style="background:var(--surface2);border-radius:7px;padding:11px;border-left:3px solid var(--g);">
+                <span style="color:var(--g);font-weight:600;">🟢 Opportunity:</span> Comp C's SMB success validates mid-market whitespace — consider a dedicated SMB tier.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNAPSHOTS TAB -->
+      <div id="tab-snapshots" class="tc">
+        <div class="card" style="margin-bottom:15px;">
+          <div class="ch"><span class="ct">📸 Market Snapshots</span><span class="cbdg bb">Auto-Generated</span></div>
+          <div class="g3">
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Dec 2026 — Week 1</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">AI Automation Surge</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">Enterprise AI adoption reached 61%. Demand for workflow automation tools up 44% week-over-week across monitored channels.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg bg">+44% WoW</span><span class="cbdg bb">AI/ML</span></div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Nov 2026 — Week 4</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">Competitor Pricing Shift</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">Competitor A slashed enterprise tier by 23%. Social buzz spiked 310% in 48 hrs. Churn risk elevated for price-sensitive accounts.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg br">High Risk</span><span class="cbdg bw">Pricing</span></div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Nov 2026 — Week 2</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">Mid-Market Opportunity</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">SMB segment identified as $4.2B whitespace. Analyst consensus: mid-market grows 2.3× faster than enterprise in SaaS.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg bg">Opportunity</span><span class="cbdg bp">SMB</span></div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Oct 2026 — Week 3</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">Sentiment Recovery</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">Brand sentiment jumped from 73 to 78/100 (+4.2 pts) driven by improved support SLA and new API integrations.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg bg">+4.2 pts</span><span class="cbdg bb">Sentiment</span></div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Oct 2026 — Week 1</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">Cloud Saturation Signal</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">Cloud storage market showing saturation patterns. IDC forecast: margin compression of 6–9% by Q2 2027 across major providers.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg bw">Watch</span><span class="cbdg bp">Cloud</span></div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Sep 2026 — Week 4</div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">Security Budget Surge</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">Cybersecurity allocations up 31% YoY. Regulatory compliance driving 68% of enterprise security procurement decisions.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;"><span class="cbdg bg">+31% YoY</span><span class="cbdg br">Security</span></div>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            <button class="abtn p">📥 Export All Snapshots</button>
+            <button class="abtn s">📄 Generate PDF Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORECASTS TAB -->
+      <div id="tab-forecasts" class="tc">
+        <div class="g2" style="margin-bottom:15px;">
+          <div class="card">
+            <div class="ch"><span class="ct">📈 Q1 2027 Demand Forecast</span><span class="cbdg bw">Predictive Model</span></div>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-top:4px;">
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">AI/ML Tools</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:93%;height:100%;background:#0f62fe;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#0f62fe;width:38px;text-align:right;">+28%</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">Security</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:67%;height:100%;background:#42be65;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#42be65;width:38px;text-align:right;">+20%</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">SaaS Platforms</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:60%;height:100%;background:#be95ff;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#be95ff;width:38px;text-align:right;">+18%</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">Analytics</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:50%;height:100%;background:#f1c21b;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#f1c21b;width:38px;text-align:right;">+15%</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">Cloud Infra</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:40%;height:100%;background:#ff7eb6;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#ff7eb6;width:38px;text-align:right;">+12%</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:90px;font-size:11.5px;color:var(--muted);">IoT</div><div style="flex:1;height:18px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:30%;height:100%;background:#8b9bb4;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:#8b9bb4;width:38px;text-align:right;">+9%</span></div>
+            </div>
+            <div style="margin-top:13px;padding-top:11px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">Model confidence: <span style="color:var(--text);">±3.5%</span> at 90% confidence level · IBM Granite predictive model</div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="ct">📊 Segment Risk Matrix</span><span class="cbdg bp">AI Assessed</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div style="background:var(--surface2);border-radius:8px;padding:12px;border-left:3px solid var(--g);">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:3px;">🟢 AI/ML Tools — High Growth</div>
+                <div style="font-size:11px;color:var(--muted);">Enterprise automation demand is structural, not cyclical. Recommend increasing investment and resource allocation.</div>
+              </div>
+              <div style="background:var(--surface2);border-radius:8px;padding:12px;border-left:3px solid var(--w);">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:3px;">🟡 Cloud Infra — Monitor</div>
+                <div style="font-size:11px;color:var(--muted);">Approaching saturation in core storage. Pivot toward edge computing and hybrid cloud differentiators.</div>
+              </div>
+              <div style="background:var(--surface2);border-radius:8px;padding:12px;border-left:3px solid var(--r);">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:3px;">🔴 Pricing Pressure — Action Required</div>
+                <div style="font-size:11px;color:var(--muted);">Competitor A pricing cut threatens 8–12% churn in price-sensitive accounts. Counter within 72 hours.</div>
+              </div>
+              <div style="background:var(--surface2);border-radius:8px;padding:12px;border-left:3px solid var(--accent);">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:3px;">🔵 SMB Segment — Opportunity</div>
+                <div style="font-size:11px;color:var(--muted);">$4.2B TAM underserved. Mid-market growing 2.3× faster than enterprise. Consider dedicated SMB tier by Q2.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">📅 12-Month Forecast Timeline</span><span class="cbdg bb">IBM Granite</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:4px;">
+            <div style="background:var(--surface2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Q1 2027</div>
+              <div style="font-size:22px;font-weight:700;color:#0f62fe;">+14%</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">Overall market growth</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Q2 2027</div>
+              <div style="font-size:22px;font-weight:700;color:#42be65;">+17%</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">SMB expansion peak</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Q3 2027</div>
+              <div style="font-size:22px;font-weight:700;color:#be95ff;">+19%</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">AI platform maturity</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Q4 2027</div>
+              <div style="font-size:22px;font-weight:700;color:#f1c21b;">+22%</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">Year-end acceleration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="tab-settings" class="tc">
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="ch"><span class="ct">🤖 AI Model Configuration</span><span class="cbdg bb">Active</span></div>
+              <div style="display:flex;flex-direction:column;gap:11px;font-size:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div><div style="font-weight:600;">Chat Model</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Powers AI Assistant responses</div></div>
+                  <span class="cbdg bg">ibm/granite-3-3-8b-instruct</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div><div style="font-weight:600;">NLP Sentiment Engine</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Analyzes tone and sentiment</div></div>
+                  <span class="cbdg bb">IBM Granite 3.3</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div><div style="font-weight:600;">Forecast Model</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Predictive demand engine</div></div>
+                  <span class="cbdg bp">IBM Granite Predictive</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div><div style="font-weight:600;">Orchestration</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Multi-agent coordination</div></div>
+                  <span class="cbdg bw">IBM watsonx.ai</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">🔔 Notification Preferences</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;">
+                <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>Email digest (daily)</span><input type="checkbox" checked style="accent-color:var(--accent);width:15px;height:15px;"/></label>
+                <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>High-priority alerts (instant)</span><input type="checkbox" checked style="accent-color:var(--accent);width:15px;height:15px;"/></label>
+                <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>Weekly forecast summary</span><input type="checkbox" checked style="accent-color:var(--accent);width:15px;height:15px;"/></label>
+                <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>Competitor move alerts</span><input type="checkbox" checked style="accent-color:var(--accent);width:15px;height:15px;"/></label>
+                <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>New analyst reports</span><input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px;"/></label>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="ch"><span class="ct">🌐 Data Sources & Refresh</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface2);border-radius:7px;">
+                  <span>News & Analyst Reports</span>
+                  <span class="cbdg bg">Every 15 min</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface2);border-radius:7px;">
+                  <span>Social Media Feeds</span>
+                  <span class="cbdg bg">Real-time</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface2);border-radius:7px;">
+                  <span>Customer Reviews</span>
+                  <span class="cbdg bb">Every 1 hour</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface2);border-radius:7px;">
+                  <span>Forecast Model Update</span>
+                  <span class="cbdg bw">Daily at 02:00 AM</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">👤 Workspace</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;">
+                <div style="padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div style="font-weight:600;margin-bottom:2px;">Organization</div>
+                  <div style="color:var(--muted);">IBM Market Research Team</div>
+                </div>
+                <div style="padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div style="font-weight:600;margin-bottom:2px;">Plan</div>
+                  <div style="color:var(--g);">Enterprise · IBM Orchestrate</div>
+                </div>
+                <div style="padding:9px;background:var(--surface2);border-radius:7px;">
+                  <div style="font-weight:600;margin-bottom:2px;">API Status</div>
+                  <div style="display:flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;"></span><span style="color:var(--g);">IBM watsonx.ai Connected</span></div>
+                </div>
+                <button class="abtn p" style="margin-top:4px;">💾 Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// Tab switching
+const TITLES = {dashboard:'Market Pulse Dashboard',assistant:'AI Research Assistant',multimodal:'Multimodal Analysis Input',alerts:'Predictive Alerts',sources:'Data Source Fusion',competitors:'Competitor Intelligence Map',snapshots:'Market Snapshots',forecasts:'Demand Forecasts',settings:'Settings'};
+function switchTab(id){
+  document.querySelectorAll('.tc').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')==="switchTab('"+id+"')"));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('active',n.getAttribute('onclick')==="switchTab('"+id+"')"));
+  document.getElementById('topbar-title').textContent=TITLES[id]||id;
+}
+
+// Forecast bars
+const fd=[{l:'AI/ML',v:28,c:'#0f62fe'},{l:'SaaS',v:18,c:'#be95ff'},{l:'Security',v:20,c:'#42be65'},{l:'Cloud',v:12,c:'#ff7eb6'},{l:'Analytics',v:15,c:'#f1c21b'},{l:'IoT',v:9,c:'#8b9bb4'}];
+const mx=Math.max(...fd.map(d=>d.v));
+const fb=document.getElementById('fbar'),fl=document.getElementById('flbl');
+fd.forEach(d=>{
+  const h=Math.round((d.v/mx)*68);
+  fb.innerHTML+=`<div class="fbw"><div class="fv">+${d.v}%</div><div class="fb" style="height:${h}px;background:${d.c};"></div></div>`;
+  fl.innerHTML+=`<span>${d.l}</span>`;
+});
+
+// Backend API — IBM watsonx.ai via Flask (python app.py → localhost:5000)
+const BACKEND_URL = 'http://localhost:5000';
+
+async function callBackend(msg){
+  let res;
+  try {
+    res = await fetch(BACKEND_URL + '/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: msg})
+    });
+  } catch(netErr) {
+    throw new Error('Flask server not reachable. Please run: python app.py');
+  }
+  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e?.error||'HTTP '+res.status);}
+  const d=await res.json();
+  return d.reply||'No response received.';
+}
+
+function now(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+async function sendMsg(){
+  const inp=document.getElementById('chat-input');
+  const v=inp.value.trim();if(!v)return;
+  const c=document.getElementById('chat-messages');
+  c.innerHTML+=`<div class="msg user"><div class="mav u">U</div><div><div class="mb">${v}</div><div class="mt">${now()}</div></div></div>`;
+  inp.value='';
+  const tid='t'+Date.now();
+  c.innerHTML+=`<div class="msg ai" id="${tid}"><div class="mav ai">AI</div><div><div class="tpi"><div class="td"></div><div class="td"></div><div class="td"></div></div></div></div>`;
+  c.scrollTop=c.scrollHeight;
+  try{
+    const reply=await callBackend(v);
+    document.getElementById(tid).outerHTML=`<div class="msg ai"><div class="mav ai">AI</div><div><div class="mb" style="white-space:pre-line;">${reply}</div><div class="mt">${now()}</div></div></div>`;
+  }catch(e){
+    document.getElementById(tid).outerHTML=`<div class="msg ai"><div class="mav ai">AI</div><div><div class="mb" style="white-space:pre-line;color:var(--r);">Error: ${e.message}</div><div class="mt">${now()}</div></div></div>`;
+  }
+  document.getElementById('chat-messages').scrollTop=99999;
+}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function quick(q){switchTab('assistant');document.getElementById('chat-input').value=q;setTimeout(sendMsg,120);}
+
+// Multimodal mode
+function setMode(m){
+  ['text','chart','voice','doc'].forEach(k=>{
+    document.getElementById('md-'+k).classList.toggle('active',k===m);
+    document.getElementById('p-'+k).style.display=k===m?'':'none';
+  });
+}
+
+// Voice toggle
+let rec=false;
+function toggleRec(){
+  rec=!rec;
+  document.getElementById('mic-ic').textContent=rec?'⏹️':'🎙️';
+  document.getElementById('mic-st').textContent=rec?'Recording… click to stop':'Click to record voice note';
+  document.querySelector('[onclick="toggleRec()"]').textContent=rec?'⏹ Stop Recording':'⏺ Start Recording';
+}
+</script>
+</body>
+</html>
+
